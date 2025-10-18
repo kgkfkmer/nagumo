@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HAHAHAHAHAHAHAHAHAHAHAHAHAHAAHHAAHAHAHHAHAHAHAHAHAHAH</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(rgba(26, 13, 13, 0.85), rgba(58, 26, 26, 0.85), rgba(90, 42, 42, 0.85)), 
+                        url('Arena_Noxus_background.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #e8d7d7;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 40px 30px;
+            background: linear-gradient(135deg, rgba(90, 20, 20, 0.8) 0%, rgba(120, 30, 30, 0.8) 100%);
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+            border: 2px solid #a52a2a;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(5px);
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><path d="M20,20 L80,20 L80,80 L20,80 Z" fill="none" stroke="%23a52a2a" stroke-width="2"/><path d="M30,30 L70,30 L70,70 L30,70 Z" fill="none" stroke="%23a52a2a" stroke-width="1"/></svg>');
+            opacity: 0.1;
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #ff6b6b, #c52a2a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            font-weight: 700;
+            letter-spacing: 2px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .subtitle {
+            font-size: 1.5rem;
+            color: #e8b4b4;
+            margin-bottom: 20px;
+            font-weight: 300;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .rank-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #8B4513, #D2691E);
+            padding: 10px 25px;
+            border-radius: 30px;
+            font-weight: bold;
+            color: #FFD700;
+            border: 2px solid #FFD700;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            margin-top: 15px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .player-info {
+            flex: 1;
+            min-width: 300px;
+            background: linear-gradient(135deg, rgba(70, 15, 15, 0.8) 0%, rgba(100, 25, 25, 0.8) 100%);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+            border: 2px solid #8B0000;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(5px);
+        }
+        
+        .player-info::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><polygon points="50,10 70,40 95,45 80,70 85,95 50,85 15,95 20,70 5,45 30,40" fill="none" stroke="%238B0000" stroke-width="1.5"/></svg>');
+            opacity: 0.1;
+        }
+        
+        .player-info h2 {
+            color: #ff6b6b;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #8B0000;
+            font-size: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .info-table tr {
+            border-bottom: 1px solid rgba(139, 0, 0, 0.3);
+        }
+        
+        .info-table td {
+            padding: 15px 5px;
+        }
+        
+        .info-table td:first-child {
+            font-weight: bold;
+            color: #e8b4b4;
+            width: 40%;
+        }
+        
+        .promotion-image {
+            flex: 1;
+            min-width: 300px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(70, 15, 15, 0.8) 0%, rgba(100, 25, 25, 0.8) 100%);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+            border: 2px solid #8B0000;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(5px);
+        }
+        
+        .promotion-image::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><path d="M10,50 Q50,10 90,50 Q50,90 10,50 Z" fill="none" stroke="%238B0000" stroke-width="1.5"/></svg>');
+            opacity: 0.1;
+        }
+        
+        .promotion-image img {
+            max-width: 100%;
+            max-height: 400px;
+            border-radius: 10px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.5);
+            border: 2px solid #a52a2a;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+            object-fit: contain;
+        }
+        
+        .image-caption {
+            color: #e8b4b4;
+            font-style: italic;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+        
+        .katarina-section {
+            background: linear-gradient(135deg, rgba(70, 15, 15, 0.8) 0%, rgba(100, 25, 25, 0.8) 100%);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+            margin-bottom: 40px;
+            border: 2px solid #8B0000;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(5px);
+        }
+        
+        .katarina-section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><path d="M20,20 L40,10 L60,20 L80,10 L90,30 L80,50 L90,70 L80,90 L60,80 L40,90 L20,80 L10,70 L20,50 L10,30 Z" fill="none" stroke="%238B0000" stroke-width="1.5"/></svg>');
+            opacity: 0.1;
+        }
+        
+        .katarina-section h2 {
+            color: #ff6b6b;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #8B0000;
+            text-align: center;
+            font-size: 2.5rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .katarina-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            align-items: center;
+        }
+        
+        .katarina-text {
+            flex: 2;
+            min-width: 300px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .katarina-text p {
+            margin-bottom: 20px;
+            line-height: 1.7;
+            font-size: 1.1rem;
+        }
+        
+        .katarina-stats {
+            flex: 1;
+            min-width: 250px;
+            background: rgba(40, 10, 10, 0.6);
+            padding: 25px;
+            border-radius: 10px;
+            border: 1px solid #8B0000;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .katarina-stats h3 {
+            color: #ff6b6b;
+            margin-bottom: 15px;
+            text-align: center;
+            font-size: 1.5rem;
+        }
+        
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(139, 0, 0, 0.3);
+        }
+        
+        .stat-name {
+            color: #e8b4b4;
+            font-weight: bold;
+        }
+        
+        .stat-value {
+            color: #ff6b6b;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px;
+            margin-top: 40px;
+            color: #e8b4b4;
+            border-top: 2px solid rgba(139, 0, 0, 0.5);
+            font-size: 1.1rem;
+            background: rgba(26, 13, 13, 0.7);
+            border-radius: 10px;
+            backdrop-filter: blur(5px);
+        }
+        
+        .noxus-quote {
+            font-style: italic;
+            margin-top: 15px;
+            color: #c52a2a;
+            font-size: 1.2rem;
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .katarina-content {
+                flex-direction: column;
+            }
+            
+            body {
+                background-attachment: scroll;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>NAGUMO</h1>
+            <div class="subtitle">Grandmaster Katarina Main</div>
+            <div class="rank-badge">GRANDMASTER - RANK 12 KATARINA EUW</div>
+        </header>
+        
+        <section class="main-content">
+            <div class="player-info">
+                <h2> Információk rólam:</h2>
+                <table class="info-table">
+                    <tr>
+                        <td>Játékos Név:</td>
+                        <td>Nagumo#0000</td>
+                    </tr>
+                    <tr>
+                        <td>Rang:</td>
+                        <td>Grandmaster</td>
+                    </tr>
+                    <tr>
+                        <td>Kedvenc Champion:</td>
+                        <td>Katarina</td>
+                    </tr>
+                    <tr>
+                        <td>Region:</td>
+                        <td>EUW (Európa Nyugat)</td>
+                    </tr>
+                    <tr>
+                        <td>Katarina Rang:</td>
+                        <td>#12 EUW</td>
+                    </tr>
+                    <tr>
+                        <td>Játékidő:</td>
+                        <td>2 év</td>
+                    </tr>
+                    <tr>
+                        <td>Játékmód:</td>
+                        <td>Ranked Solo/Duo</td>
+                    </tr>
+                </table>
+            </div>
+            
+            <div class="promotion-image">
+                <img src="dsamdmadmamda.jpeg" alt="Grandmaster Promotion">
+                <div class="image-caption">ALWAYS JG DIFF</div>
+            </div>
+        </section>
+        
+        <section class="katarina-section">
+            <h2>Katarina</h2>
+            <div class="katarina-content">
+                <div class="katarina-text">
+                    <p>Katarina, Noxus halálos pengéje, aki gyors és végzetes támadásaival tisztítja meg a csatatereket. Fő erőssége a rendkívüli mobilitás és az explosion damage, amely lehetővé teszi számomra, hogy egyetlen jól időzített mozdulattal megfordítsam a csaták menetét.</p>
+                    <p>Mint Grandmaster Katarina main, több mint 1 millió mesteri pontot gyűjtöttem össze ezzel a championnal, és az EUW szerveren a top 12 Katarina játékos a peakem. Szenvedélyem a játékmechanikák tökéletesítése és a makró játék fejlesztése.</p>
+                    <p>Katarina játékomra jellemző az agresszív early game, a precíz farmolás és a csapatütközetekben végrehajtott tökéletes bejutások. Legnagyobb erősségem a kiszámíthatatlan játszmastílus és a folyamatos adaptálódás az ellenfél stratégiáihoz.</p>
+                </div>
+                <div class="katarina-stats">
+                    <h3>Katarina Statisztikák</h3>
+                    <div class="stat-item">
+                        <span class="stat-name">Win Rate:</span>
+                        <span class="stat-value">62%</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-name">KDA:</span>
+                        <span class="stat-value">4.2</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-name">CS/perc:</span>
+                        <span class="stat-value">7.8</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-name">Penták:</span>
+                        <span class="stat-value">347</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-name">Játszmák:</span>
+                        <span class="stat-value">1,250+</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-name">Mesteri Pont:</span>
+                        <span class="stat-value">1.1M+</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+</body>
+</html>

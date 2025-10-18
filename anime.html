@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anime Világ - Az Életmentő Művészet</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0a0a2a 0%, #1a1a4a 50%, #2a2a6a 100%);
+            color: #e8e8ff;
+            line-height: 1.6;
+            min-height: 100vh;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(100, 100, 255, 0.1) 0%, transparent 30%),
+                radial-gradient(circle at 80% 70%, rgba(255, 100, 255, 0.1) 0%, transparent 30%);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 50px 30px;
+            background: linear-gradient(135deg, rgba(30, 30, 100, 0.8) 0%, rgba(60, 60, 150, 0.8) 100%);
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            border: 2px solid #4a4aff;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="%234a4aff" stroke-width="2"/><circle cx="50" cy="50" r="25" fill="none" stroke="%234a4aff" stroke-width="1"/></svg>');
+            opacity: 0.1;
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            background: linear-gradient(90deg, #aaccff, #4a4aff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            font-weight: 700;
+            letter-spacing: 1px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .subtitle {
+            font-size: 1.5rem;
+            color: #b8b8ff;
+            margin-bottom: 25px;
+            font-weight: 300;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .life-saving {
+            display: inline-block;
+            background: linear-gradient(135deg, #ff4a4a, #ff6b6b);
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: bold;
+            color: white;
+            border: 2px solid #ffd700;
+            box-shadow: 0 5px 15px rgba(255, 75, 75, 0.4);
+            margin-top: 15px;
+            position: relative;
+            z-index: 1;
+            font-size: 1.2rem;
+        }
+        
+        .intro-section {
+            background: linear-gradient(135deg, rgba(40, 40, 120, 0.8) 0%, rgba(70, 70, 160, 0.8) 100%);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+            margin-bottom: 40px;
+            border: 2px solid #4a4aff;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .intro-section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><polygon points="50,10 70,40 95,45 80,70 85,95 50,85 15,95 20,70 5,45 30,40" fill="none" stroke="%234a4aff" stroke-width="1.5"/></svg>');
+            opacity: 0.1;
+        }
+        
+        .intro-section h2 {
+            color: #aaccff;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #4a4aff;
+            font-size: 2.2rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .intro-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .intro-text p {
+            margin-bottom: 20px;
+        }
+        
+        .anime-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .anime-card {
+            background: linear-gradient(135deg, rgba(50, 50, 130, 0.8) 0%, rgba(80, 80, 170, 0.8) 100%);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid #4a4aff;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.4);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .anime-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><path d="M20,20 L40,10 L60,20 L80,10 L90,30 L80,50 L90,70 L80,90 L60,80 L40,90 L20,80 L10,70 L20,50 L10,30 Z" fill="none" stroke="%234a4aff" stroke-width="1"/></svg>');
+            opacity: 0.1;
+        }
+        
+        .anime-card:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 15px 25px rgba(0,0,0,0.5);
+            background: linear-gradient(135deg, rgba(70, 70, 160, 0.9) 0%, rgba(100, 100, 200, 0.9) 100%);
+        }
+        
+        .anime-icon {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .anime-card h3 {
+            color: #aaccff;
+            margin-bottom: 10px;
+            font-size: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .anime-card p {
+            color: #d8d8ff;
+            font-size: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .one-piece-section {
+            background: linear-gradient(135deg, rgba(255, 165, 0, 0.8) 0%, rgba(255, 200, 0, 0.8) 100%);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+            margin-bottom: 40px;
+            border: 2px solid #ff8c00;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .one-piece-section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><path d="M50,10 L60,40 L90,40 L65,60 L75,90 L50,70 L25,90 L35,60 L10,40 L40,40 Z" fill="none" stroke="%23ff8c00" stroke-width="2"/></svg>');
+            opacity: 0.1;
+        }
+        
+        .one-piece-section h2 {
+            color: #8b4513;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #8b4513;
+            font-size: 2.2rem;
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+        
+        .one-piece-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            align-items: center;
+        }
+        
+        .one-piece-text {
+            flex: 2;
+            min-width: 300px;
+            position: relative;
+            z-index: 1;
+            color: #5a2d0c;
+        }
+        
+        .one-piece-text p {
+            margin-bottom: 20px;
+            line-height: 1.7;
+            font-size: 1.1rem;
+        }
+        
+        .one-piece-image {
+            flex: 1;
+            min-width: 250px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .one-piece-image img {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.4);
+            border: 2px solid #8b4513;
+        }
+        
+        .current-taste {
+            background: linear-gradient(135deg, rgba(150, 50, 200, 0.8) 0%, rgba(180, 80, 220, 0.8) 100%);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+            margin-bottom: 40px;
+            border: 2px solid #9932cc;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .current-taste::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><path d="M30,30 Q50,10 70,30 Q90,50 70,70 Q50,90 30,70 Q10,50 30,30 Z" fill="none" stroke="%239932cc" stroke-width="1.5"/></svg>');
+            opacity: 0.1;
+        }
+        
+        .current-taste h2 {
+            color: #e0b0ff;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #9932cc;
+            font-size: 2.2rem;
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+        
+        .current-taste p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px;
+            margin-top: 40px;
+            color: #b8b8ff;
+            border-top: 2px solid rgba(74, 74, 255, 0.5);
+            font-size: 1.1rem;
+            background: rgba(20, 20, 80, 0.7);
+            border-radius: 10px;
+        }
+        
+        .anime-quote {
+            font-style: italic;
+            margin-top: 15px;
+            color: #aaccff;
+            font-size: 1.2rem;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .one-piece-content {
+                flex-direction: column;
+            }
+            
+            .anime-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Anime Világ</h1>
+            <div class="subtitle">A művészet, ami megváltoztatta az életemet</div>
+            <div class="life-saving">Az anime megmentette az életemet</div>
+        </header>
+        
+        <section class="intro-section">
+            <h2>Az Anime Utam</h2>
+            <div class="intro-text">
+                <p>Már gyerekkorom óta kísér az anime világa. Emlékszem, amikor először ültem le televízió elé, és lenyűgözött a rajzfilmek világa, amelyek annyival többet nyújtottak, mint a hagyományos rajzfilmek. Ezek a történetek nemcsak szórakoztattak, hanem értékes életleckéket is tanítottak.</p>
+                <p>Az évek során számtalan animét megnéztem, és mindegyik egy-egy különleges emlékként él bennem. Az animek nemcsak szórakoztató médiumok, hanem művészeti alkotások, amelyek mély érzelmeket és gondolatokat keltenek.</p>
+                <p>Az anime valóban megmentette az életemet. Amikor nehéz időszakokon mentem keresztül, ezek a történetek adtak reményt, bátorságot és erőt, hogy folytassam tovább. Megtanítottak a barátságról, a kitartásról, és arról, hogy mindig van remény, még a legsötétebb időkben is.</p>
+            </div>
+        </section>
+        
+        <section class="anime-grid">
+            <div class="anime-card">
+                <div class="anime-icon">🐉</div>
+                <h3>Dragon Ball</h3>
+                <p>Gyerekkori kedvenc, Goku kalandjai a hatalmas erő és a barátság kereséséről</p>
+            </div>
+            
+            <div class="anime-card">
+                <div class="anime-icon">👻</div>
+                <h3>Yu Yu Hakusho</h3>
+                <p>Egy fiú halála utáni kalandjai mint szellemdetektív</p>
+            </div>
+            
+            <div class="anime-card">
+                <div class="anime-icon">⚽</div>
+                <h3>Captain Tsubasa</h3>
+                <p>A fociról álmodó fiú és a soha fel nem adott szellem</p>
+            </div>
+            
+            <div class="anime-card">
+                <div class="anime-icon">🤖</div>
+                <h3>Neon Genesis Evangelion</h3>
+                <p>Mély pszichológiai dráma óriásrobotokkal</p>
+            </div>
+            
+            <div class="anime-card">
+                <div class="anime-icon">🗡️</div>
+                <h3>Rurouni Kenshin</h3>
+                <p>A bűnös múltú harcos, aki békét keres</p>
+            </div>
+            
+            <div class="anime-card">
+                <div class="anime-icon">🔍</div>
+                <h3>Detective Conan</h3>
+                <p>Fiatal detektív, aki felnőtt testébe zsugorodott</p>
+            </div>
+            
+            <div class="anime-card">
+                <div class="anime-icon">👨‍👩‍👧‍👦</div>
+                <h3>Naruto</h3>
+                <p>A fiú, aki Hokage akart lenni, és soha nem adta fel</p>
+            </div>
+            
+            <div class="anime-card">
+                <div class="anime-icon">👹</div>
+                <h3>InuYasha</h3>
+                <p>Féldémon és egy lány kalandjai a múltban</p>
+            </div>
+            
+            <div class="anime-card">
+                <div class="anime-icon">🎭</div>
+                <h3>Fullmetal Alchemist</h3>
+                <p>Testvérek küzdelme az elveszett testükért</p>
+            </div>
+            
+            <div class="anime-card">
+                <div class="anime-icon">🎓</div>
+                <h3>Great Teacher Onizuka</h3>
+                <p>Volt bandatagból példás tanár</p>
+            </div>
+            
+            <div class="anime-card">
+                <div class="anime-icon">🏀</div>
+                <h3>Slam Dunk</h3>
+                <p>Fiú, aki szerelmi bánatból kosárlabdázni kezd</p>
+            </div>
+            
+            <div class="anime-card">
+                <div class="anime-icon">🎻</div>
+                <h3>Nodame Cantabile</h3>
+                <p>Zenei romantika és komolyzenei kalandok</p>
+            </div>
+        </section>
+        
+        <section class="one-piece-section">
+            <h2>One Piece - A Volt Kedvenc</h2>
+            <div class="one-piece-content">
+                <div class="one-piece-text">
+                    <p>A One Piece hosszú ideig volt a kedvenc animém. Luffy és a Szalmasapkás kalózok kalandjai lenyűgöztek, és éveken át követtem őket a Grand Line-on.</p>
+                    <p>Szerettem a karakterek fejlődését, a világ építését, és azt, hogy minden ív egy újabb izgalmas kaland volt. A sorozat tanított a barátságról, az álmok követéséről és arról, hogy soha ne add fel.</p>
+                    <p>Azonban idővel eltávolodtam a sorozattól. Bár nagy tisztelettel gondolok rá, és mindig is szeretni fogom, mára már nem az a kedvenc animém, ami régen volt. Az élet más animek felé terelt, és új történeteket fedezek fel.</p>
+                </div>
+                <div class="one-piece-image">
+                    <img src="https://images.unsplash.com/photo-1639009537375-a29cec0ac547?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="One Piece">
+                </div>
+            </div>
+        </section>
+        
+        <section class="current-taste">
+            <h2>Jelenlegi Ízlés</h2>
+            <p>Manapság már nem egyetlen anime a kedvencem, hanem széles körben élvezem a műfaj sokrétűségét. Szeretem a pszichológiai thrillereket, a romantikus drámákat, az akcióteli kalandokat és a gondolatébresztő sci-fiket egyaránt.</p>
+            <p>Az anime számomra most már egy felfedezés folyamata - mindig keresem azt a következő sorozatot vagy filmet, amely megérint, meglep, vagy új perspektívába helyez. Nincs kedvenc, mert minden anime egyedi és különleges módon tud gazdagítani.</p>
+        </section>
+        
+        <footer>
+            <p>Anime Világ - Az életem része</p>
+            <p class="anime-quote">"Az igazi hatalom nem a fizikai erőben rejlik, hanem a kitartó szellemben."</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Anime Világ oldal betöltve');
+            
+            // Animáció a kártyákhoz
+            const animeCards = document.querySelectorAll('.anime-card');
+            
+            animeCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-10px) scale(1.03)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+            
+    </script>
+</body>
+</html>
